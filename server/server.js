@@ -22,7 +22,7 @@ app.use(cors({ origin: (origin, callback) => {
   return callback(new Error("This website origin is not allowed by the API CORS settings."));
 } }));
 app.use(express.json({ limit: "1mb" }));
-app.use("/api/auth", rateLimit({ windowMs: 15 * 60 * 1000, limit: 20 }));
+app.use("/api/auth", rateLimit({ windowMs: 15 * 60 * 1000, limit: 100, skip: () => process.env.NODE_ENV !== "production" }));
 app.get("/api/health", (_req, res) => res.json({ status: "ok", app: "HAIL MARY Solar API" }));
 app.use("/api/auth", authRoutes);
 app.use("/api/products", productRoutes);
